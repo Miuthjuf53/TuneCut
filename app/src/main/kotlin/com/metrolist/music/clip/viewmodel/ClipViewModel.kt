@@ -998,7 +998,7 @@ class ClipViewModel @Inject constructor(
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
             type = "video/mp4"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "${_uiState.value.title} — Metrolist Clip")
+            putExtra(Intent.EXTRA_SUBJECT, "${_uiState.value.title} — TuneCut")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         return Intent.createChooser(sendIntent, "Share Lyric Clip")

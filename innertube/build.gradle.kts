@@ -42,3 +42,15 @@ dependencies {
 tasks.matching { it.name == "checkDebugAarMetadata" || it.name == "checkReleaseAarMetadata" }.configureEach {
     enabled = false
 }
+
+listOf("Debug" to "debug", "Release" to "release").forEach { (capVariant, variant) ->
+    val ensureDirTask = tasks.register("ensure${capVariant}AarMetadataCheckDir") {
+        val dir = layout.buildDirectory.dir("intermediates/aar_metadata_check/$variant/check${capVariant}AarMetadata")
+        doLast {
+            dir.get().asFile.mkdirs()
+        }
+    }
+    tasks.matching { it.name == "bundle${capVariant}Aar" }.configureEach {
+        dependsOn(ensureDirTask)
+    }
+}
