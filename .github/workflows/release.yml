@@ -1,0 +1,101 @@
+name: Release TuneCut
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Check tag matches versionName
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION=$(grep -E 'versionName = "' app/build.gradle.kts | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "versionName=$VERSION tag=$GITHUB_REF_NAME"
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match versionName $VERSION"
+            exit 1
+          fi
+
+      - name: Prepare signing key
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p app/keystore
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > app/keystore/release.keystore
+
+      - name: Enable release signing
+        run: |
+          sed -i '/^[[:space:]]*release[[:space:]]*{$/a\            signingConfig = signingConfigs.getByName("release")' app/build.gradle.kts
+
+      - name: Build release APKs
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease
+
+      - name: Prepare release assets
+        run: |
+          mkdir -p release-assets
+          cp app/build/outputs/apk/release/app-universal-release.apk release-assets/TuneCut.apk
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk release-assets/TuneCut-arm64-v8a.apk
+          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk release-assets/TuneCut-armeabi-v7a.apk
+          cp app/build/outputs/apk/release/app-x86_64-release.apk release-assets/TuneCut-x86_64.apk
+          cd release-assets
+          sha256sum *.apk > SHA256SUMS.txt
+          ls -lh
+
+      - name: Upload test APKs (manual run only)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TuneCut-release-test
+          path: release-assets/
+
+      - name: Publish GitHub Release (tag only)
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<EOF
+          ## TuneCut $GITHUB_REF_NAME
+
+          A beautiful YouTube Music player with a creator studio built in. Pick the best part of a song, choose a theme, and render a finished lyric video ready to upload.
+
+          ### Which APK should I download?
+          - **TuneCut.apk** — universal, works on every phone. Download this if you are unsure.
+          - **TuneCut-arm64-v8a.apk** — most modern phones, smaller download.
+          - **TuneCut-armeabi-v7a.apk** — older 32-bit phones.
+          - **TuneCut-x86_64.apk** — emulators and Chromebooks.
+
+          Updates install over the old version. SHA256SUMS.txt contains checksums for every APK.
+
+          TuneCut is built and owned by Junayed Islam Shanto (Bangladesh), based on Metrolist. Licensed under GPL-3.0.
+          EOF
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release-assets/TuneCut.apk release-assets/TuneCut-arm64-v8a.apk release-assets/TuneCut-armeabi-v7a.apk release-assets/TuneCut-x86_64.apk release-assets/SHA256SUMS.txt --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release-assets/TuneCut.apk release-assets/TuneCut-arm64-v8a.apk release-assets/TuneCut-armeabi-v7a.apk release-assets/TuneCut-x86_64.apk release-assets/SHA256SUMS.txt --title "TuneCut $GITHUB_REF_NAME" --notes-file release-notes.md
+          fi
