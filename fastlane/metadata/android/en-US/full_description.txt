@@ -1,0 +1,22 @@
+TuneCut is a beautiful YouTube Music player with a complete lyric-video creator studio built in.
+
+Listen to a song, tap one button, pick the best part, choose a theme — and render a finished lyric video ready to upload to YouTube, Facebook, Instagram or TikTok. No second app, no desktop editor, no downloading the song and syncing lyrics by hand: the player already has the song, the cover and the synced lyrics.
+
+THE PLAYER
+• Full YouTube Music catalogue: search, albums, artists, playlists
+• Background playback, offline downloads, library and history
+• Synced lyrics with animation styles, romanization and translation options
+• Equalizer, crossfade/gapless playback, skip-silence, sleep timer
+• Home-screen widgets, music recognition, Android Auto
+• Last.fm scrobbling and Discord Rich Presence
+
+CLIP STUDIO
+• 142 lyric-video themes across 6 moods — each its own world, not a recolour
+• Precise timing with word-level lyric highlighting
+• 13 fonts, 8 lyric animations, 5 layouts, 9 audio-reactive visualizers
+• Thumbnail maker with 26 styles
+• Channel branding and auto-generated upload title/description
+• On-device MP4 rendering up to 1080p, 24/30/60 fps
+• Aspect ratios 9:16, 16:9, 1:1 and 4:5 for Shorts, Reels and YouTube
+
+TuneCut is free and open source (GPL-3.0), built and owned by Junayed Islam Shanto (Bangladesh) on the open-source Metrolist player foundation, with full credit to the Metrolist team. It is an independent project, not affiliated with YouTube or Google.

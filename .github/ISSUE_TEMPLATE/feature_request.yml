@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest an improvement for TuneCut or Clip Studio
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part is this for?
+      options:
+        - Clip Studio — new theme idea
+        - Clip Studio — editing/export
+        - Thumbnail maker
+        - Music player
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should TuneCut be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: The use case — what are you trying to make or do?
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Examples or references (optional)
+      description: Links, screenshots, or a description of a look you have in mind.

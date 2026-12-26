@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: TuneCut releases
+    url: https://github.com/Miuthjuf53/TuneCut/releases
+    about: Download the latest version before reporting a bug — it may already be fixed.
+  - name: Metrolist (player foundation)
+    url: https://github.com/MetrolistGroup/Metrolist
+    about: TuneCut's player is based on Metrolist. Player bugs that also happen in Metrolist belong upstream.

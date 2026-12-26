@@ -1,0 +1,1 @@
+First public release of TuneCut: a YouTube Music player with Clip Studio, a lyric-video creator studio built in — 142 themes, thumbnail maker, and on-device MP4 rendering up to 1080p.

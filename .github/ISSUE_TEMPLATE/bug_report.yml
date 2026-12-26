@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a problem with TuneCut or Clip Studio
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please fill in as much as you can — it makes fixing much faster.
+  - type: input
+    id: version
+    attributes:
+      label: TuneCut version
+      description: Settings → About (for example 1.0.0)
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "Pixel 8, Android 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Music player
+        - Clip Studio — timing
+        - Clip Studio — themes/customize
+        - Clip Studio — render/export
+        - Thumbnail maker
+        - Downloads / offline
+        - Updates / installation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you tap, in order?
+      placeholder: |
+        1. Play a song
+        2. Tap the Clip button
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra details (optional)
