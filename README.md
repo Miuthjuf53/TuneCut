@@ -1,24 +1,27 @@
 <div align="center">
 
-<img src="app/src/main/res/drawable-nodpi/tunecut_logo.png" alt="TuneCut logo" width="140" />
+<img src="app/src/main/res/drawable-nodpi/tunecut_logo.png" alt="TuneCut logo" width="120" />
 
 # TuneCut
 
-### Your everyday music player — with a creator studio built in.
+**Your everyday music player — with a creator studio built in.**
 
 **TuneCut is a free, open-source YouTube Music player for Android.**
 Search and stream songs, build your library and playlists, follow synced
-lyrics, download music for offline listening, and make the player yours with
-themes, widgets, an equalizer and deep settings.
+lyrics, download for offline listening, and shape the sound and look with an
+equalizer, widgets and deep settings.
 
-Use it every day just to listen. And when a line in a song hits you,
+Use it every day just to listen. When a line in a song hits you,
 **Clip Studio** — the extra built into TuneCut — turns that moment into a
-finished lyric video without a second app.
+finished lyric video, without a second app.
 
-[![Latest release](https://img.shields.io/github/v/release/Miuthjuf53/TuneCut?style=for-the-badge&color=0e7490)](https://github.com/Miuthjuf53/TuneCut/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Miuthjuf53/TuneCut/total?style=for-the-badge&color=65a30d)](https://github.com/Miuthjuf53/TuneCut/releases)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
-[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#download)
+### [⬇️ Download TuneCut.apk](https://github.com/Miuthjuf53/TuneCut/releases/latest/download/TuneCut.apk)
+
+*Universal APK for Android 8.0+ · [all files & install guide](#download)*
+
+[![Latest release](https://img.shields.io/github/v/release/Miuthjuf53/TuneCut?style=flat-square&color=0e7490)](https://github.com/Miuthjuf53/TuneCut/releases/latest)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](LICENSE)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#download)
 
 [Download](#download) · [The Music Player](#the-music-player) · [How to Use](#how-to-use-tunecut-as-your-music-player) · [Clip Studio — The Extra](#clip-studio--the-extra) · [FAQ](#frequently-asked-questions) · [Credits](#credits)
 
@@ -39,14 +42,6 @@ finished lyric video without a second app.
 | 📱 **Platform** | Android 8.0 (API 26) and above |
 | 💸 **Price** | Free and open source (GPL-3.0) — no TuneCut account, no subscription |
 
-```mermaid
-flowchart LR
-    A["🔎 Find a song"] --> B["🎧 Listen your way"]
-    B --> C["📚 Save it to your library"]
-    C --> D["⬇️ Download for offline"]
-    B -.-> E["✂️ Optional: clip the moment"]
-```
-
 > **Never make clips?** TuneCut is still for you. Clip Studio never gets in
 > the way of listening — it is one button in the player, there only when
 > you want it.
@@ -57,29 +52,26 @@ flowchart LR
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-1.png" width="240" alt="TuneCut player" />
-<img src="https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-2.png" width="240" alt="TuneCut library" />
-<img src="https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-3.png" width="240" alt="TuneCut synced lyrics" />
+<img src="https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-1.png" width="32%" alt="Music player screen (Metrolist foundation screenshot)" />
+<img src="https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-2.png" width="32%" alt="Library screen (Metrolist foundation screenshot)" />
+<img src="https://raw.githubusercontent.com/MetrolistGroup/Metrolist/main/fastlane/metadata/android/en-US/images/phoneScreenshots/android-3.png" width="32%" alt="Synced lyrics screen (Metrolist foundation screenshot)" />
 
-*Player, library and synced lyrics. Player screenshots courtesy of the
-[Metrolist](https://github.com/MetrolistGroup/Metrolist) project, whose
-open-source player foundation TuneCut is built on.*
+*Player, library and synced lyrics — screenshots courtesy of the
+[Metrolist](https://github.com/MetrolistGroup/Metrolist) project.*
 
 </div>
 
-**Ready to listen?** Download **`TuneCut.apk`** (universal) from
-[GitHub Releases](https://github.com/Miuthjuf53/TuneCut/releases/latest) —
-full file guide in [Download](#download).
+**Ready to listen?** [Download `TuneCut.apk`](https://github.com/Miuthjuf53/TuneCut/releases/latest/download/TuneCut.apk)
+(universal) — full file guide in [Download](#download).
 
 ---
 
 ## The music player
 
-TuneCut is first a serious, everyday music player. Its foundation comes from
-**[Metrolist](https://github.com/MetrolistGroup/Metrolist)**, one of the most
-complete open-source YouTube Music clients on Android — credited openly
-throughout this project — so listening is fast, familiar and deep from the
-first song.
+TuneCut is first a serious, everyday music player, built on the proven
+**[Metrolist](https://github.com/MetrolistGroup/Metrolist)** foundation
+(credited openly in [Credits](#credits)) — so listening is familiar and
+deep from the first song.
 
 ### Find and play music
 
@@ -93,7 +85,7 @@ first song.
 
 ### Your library, your way
 
-- **Liked songs, playlists and history** — organised the way you listen
+- **Liked songs, playlists and history** — organized the way you listen
 - **Most-played stats** — see what you actually play, not just what you saved
 - **Offline downloads** — save songs and whole playlists for listening
   without a connection
@@ -172,8 +164,8 @@ app, no desktop editor, no manual syncing.
 
 <div align="center">
 
-<img src="docs/screenshots/clip-studio-1.jpg" width="240" alt="Clip Studio themes" />
-<img src="docs/screenshots/clip-studio-2.jpg" width="240" alt="Clip Studio timing" />
+<img src="docs/screenshots/clip-studio-1.jpg" width="49%" alt="Clip Studio themes tab in TuneCut" />
+<img src="docs/screenshots/clip-studio-2.jpg" width="49%" alt="Clip Studio timing tab in TuneCut" />
 
 *Clip Studio — TuneCut's own creator section.*
 
@@ -249,10 +241,9 @@ placement, lyric position and motion — not the same template recoloured.
 
 ## TuneCut and Metrolist — honestly
 
-TuneCut is built on the excellent open-source
-**[Metrolist](https://github.com/MetrolistGroup/Metrolist)** player, and says
-so everywhere. The listening experience — playback, library, downloads,
-lyrics, equalizer, widgets, Android Auto — comes from that foundation.
+The listening experience — playback, library, downloads, lyrics,
+equalizer, widgets, Android Auto — comes from the excellent open-source
+**[Metrolist](https://github.com/MetrolistGroup/Metrolist)** foundation.
 
 What TuneCut adds is its own: **Clip Studio**, the TuneCut identity and
 logo, owner credit, and its own release and update channel. You give up
@@ -278,10 +269,10 @@ Get the latest version from
 
 | File | Who should download it |
 |---|---|
-| **`TuneCut.apk`** | **Universal — works on every phone. Choose this if unsure.** |
-| `TuneCut-arm64-v8a.apk` | Most modern phones (smaller download) |
-| `TuneCut-armeabi-v7a.apk` | Older 32-bit phones |
-| `TuneCut-x86_64.apk` | Emulators and Chromebooks |
+| **[`TuneCut.apk`](https://github.com/Miuthjuf53/TuneCut/releases/latest/download/TuneCut.apk)** | **Universal — works on every phone. Choose this if unsure.** |
+| [`TuneCut-arm64-v8a.apk`](https://github.com/Miuthjuf53/TuneCut/releases/latest/download/TuneCut-arm64-v8a.apk) | Most modern phones (smaller download) |
+| [`TuneCut-armeabi-v7a.apk`](https://github.com/Miuthjuf53/TuneCut/releases/latest/download/TuneCut-armeabi-v7a.apk) | Older 32-bit phones |
+| [`TuneCut-x86_64.apk`](https://github.com/Miuthjuf53/TuneCut/releases/latest/download/TuneCut-x86_64.apk) | Emulators and Chromebooks |
 | `SHA256SUMS.txt` | Checksums to verify your download |
 
 **Installing:** download the APK, open it, and allow installation if Android
@@ -364,6 +355,16 @@ official way to get it, and the app checks for its own updates afterwards.
 
 ---
 
+## Support & feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/Miuthjuf53/TuneCut/issues) — templates are ready
+for bug reports and feature requests. Developers are welcome too: see
+[CONTRIBUTING.md](CONTRIBUTING.md). And if TuneCut becomes your daily
+player, a ⭐ on this repository helps other listeners find it.
+
+---
+
 ## Build from source
 
 You need **JDK 21** and the Android SDK.
@@ -400,8 +401,7 @@ Metrolist team:
 - **Adriel O'Connel** — collaborator
 - **Nyx** — collaborator
 
-Player screenshots above are from the Metrolist project. If you enjoy the
-player foundation, consider starring Metrolist too.
+If you enjoy the player foundation, consider starring Metrolist too.
 
 ---
 
